@@ -181,23 +181,23 @@ def compute_geometry(mon, disp_cfg, orient_override=None, pos_override=None):
         w_ratio = float(disp_cfg.get('landscape_width_ratio', 0.80))
         h_ratio = float(disp_cfg.get('landscape_height_ratio', 0.90))
         if pos == 'full':
-            w = max(1280, ww - 2 * mx)
-            h = max(760, wh - 2 * my)
-            x = wx + mx
-            y = wy + my
+            w = max(1280, min(2200, ww - 2 * mx))
+            h = max(760, min(1240, wh - 2 * my))
+            x = wx + (ww - w) // 2
+            y = wy + (wh - h) // 2
         elif pos == 'left':
-            w = max(1240, min(ww - 2 * mx, int(ww * w_ratio)))
-            h = max(760, min(wh - 2 * my, int(wh * h_ratio)))
+            w = max(1240, min(1860, ww - 2 * mx, int(ww * w_ratio)))
+            h = max(760, min(1040, wh - 2 * my, int(wh * h_ratio)))
             x = wx + mx
             y = wy + (wh - h) // 2
         elif pos == 'bottom':
-            w = max(1280, min(ww - 2 * mx, int(ww * 0.92)))
-            h = max(720, min(wh - 2 * my, int(wh * 0.78)))
+            w = max(1280, min(2040, ww - 2 * mx, int(ww * 0.90)))
+            h = max(720, min(980, wh - 2 * my, int(wh * 0.78)))
             x = wx + (ww - w) // 2
             y = wy + wh - h - my
         else:  # 'right' (default landscape placement: clean left edge for desktop icons!)
-            w = max(1240, min(ww - 2 * mx, int(ww * w_ratio)))
-            h = max(760, min(wh - 2 * my, int(wh * h_ratio)))
+            w = max(1240, min(1860, ww - 2 * mx, int(ww * w_ratio)))
+            h = max(760, min(1040, wh - 2 * my, int(wh * h_ratio)))
             x = wx + ww - w - mx
             y = wy + (wh - h) // 2
         return x, y, w, h, 'landscape'
@@ -921,9 +921,10 @@ class BridgeSignals(QObject):
 
 # ==================== ADAPTIVE PORTRAIT + LANDSCAPE STUDIO ====================
 class OrcaVerticalStudio(QWidget):
-    def __init__(self, cfg, orient_override=None, pos_override=None, mon_override=None, demo_override=None, preview_size=None):
+    def __init__(self, cfg, orient_override=None, pos_override=None, mon_override=None, demo_override=None, preview_size=None, floating=False):
         super().__init__()
         self.cfg = cfg
+        self.floating = floating
         self.demo_mode = demo_override if demo_override is not None else (cfg.get('mode', 'demo') == 'demo')
         self.orca_cfg = cfg.get('orca') or {}
         self.hw_cfg = cfg.get('hardware') or {}
@@ -934,7 +935,7 @@ class OrcaVerticalStudio(QWidget):
         self.orca_cli = self.orca_cfg.get('orca_cli') or 'orca'
 
         self.setWindowTitle('OrcaVerticalStudio')
-        self.setWindowFlags(Qt.FramelessWindowHint | Qt.Tool)
+        self.setWindowFlags(Qt.FramelessWindowHint if floating else (Qt.FramelessWindowHint | Qt.Tool))
         self.setAttribute(Qt.WA_TranslucentBackground, True)
 
         if preview_size:
@@ -969,8 +970,13 @@ class OrcaVerticalStudio(QWidget):
 
     def showEvent(self, event):
         super().showEvent(event)
-        if not self.is_preview:
+        if not self.is_preview and not self.floating:
             apply_desktop_widget_style(int(self.winId()))
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Escape and self.floating:
+            self.close()
+        super().keyPressEvent(event)
 
     def _dept_for_bot(self, bot_name):
         for d in self.depts:
@@ -1131,6 +1137,15 @@ class OrcaVerticalStudio(QWidget):
         btn_orca.setCursor(QCursor(Qt.PointingHandCursor))
         btn_orca.clicked.connect(lambda: bring_orca_to_front())
         h2.addWidget(btn_orca)
+
+        if self.floating:
+            btn_cls = QPushButton('×')
+            btn_cls.setObjectName('ActionBtn')
+            btn_cls.setFixedWidth(30)
+            btn_cls.setToolTip('Close preview (Esc)')
+            btn_cls.setCursor(QCursor(Qt.PointingHandCursor))
+            btn_cls.clicked.connect(self.close)
+            h2.addWidget(btn_cls)
         b2_lay.addLayout(h2)
 
         self.studio_body = QWidget()
@@ -1185,6 +1200,8 @@ class OrcaVerticalStudio(QWidget):
     def _update_clock(self):
         self.lbl_clock.setText(time.strftime('%H:%M'))
         self.lbl_date.setText(time.strftime('%a · %b %d'))
+        if self.floating:
+            return
         try:
             hwnd = int(self.winId())
             user32 = ctypes.windll.user32
@@ -1585,6 +1602,7 @@ if __name__ == '__main__':
     parser.add_argument('--orientation', choices=['auto', 'portrait', 'landscape'], default=None)
     parser.add_argument('--position', choices=['auto', 'bottom', 'right', 'left', 'full'], default=None)
     parser.add_argument('--monitor', default=None, help='auto | portrait | landscape | primary | <index>')
+    parser.add_argument('--floating', action='store_true', help='Open as foreground interactive preview window (Esc to close)')
     parser.add_argument('--render-preview', default=None, help='Render clean offscreen demo preview PNG and exit')
     args = parser.parse_args()
 
@@ -1604,6 +1622,10 @@ if __name__ == '__main__':
         pos_override=args.position,
         mon_override=args.monitor,
         demo_override=True if args.demo else None,
+        floating=args.floating,
     )
     win.show()
+    if args.floating:
+        win.raise_()
+        win.activateWindow()
     sys.exit(app.exec())
