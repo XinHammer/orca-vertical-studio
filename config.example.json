@@ -1,5 +1,6 @@
 {
-  "mode": "demo",
+  "mode": "auto",
+  "lang": "zh",
   "display": {
     "monitor": "auto",
     "orientation": "auto",
@@ -12,98 +13,98 @@
   },
   "hardware": {
     "primary_disk": "C:",
-    "secondary_disk": "D:",
+    "secondary_disk": "",
     "show_gpu": true
   },
   "weather": {
     "enabled": true,
-    "city": "San Francisco",
-    "latitude": 37.7749,
-    "longitude": -122.4194
+    "city": "上海",
+    "latitude": 31.2304,
+    "longitude": 121.4737
   },
   "orca": {
-    "status_api": "http://127.0.0.1:8790/api/status",
+    "status_api": "",
     "orca_cli": "orca",
     "avatars_dir": "",
     "overdue_alert_minutes": 3
   },
   "departments": [
     {
-      "name": "Core Studio",
-      "short": "Core",
-      "match_prefixes": ["Core", "App"],
-      "members": ["Atlas", "Pixel", "Cipher", "Vector", "Pulse", "Prism", "Orbit", "Lumen"],
+      "name": "产品工作室",
+      "short": "产品",
+      "match_prefixes": ["产品", "设计", "研发"],
+      "members": ["星图总管", "像素设计", "代码工匠", "界面评审", "运维守卫", "测试先锋", "发布官", "文档编排"],
       "leaders": [
-        {"name": "Atlas", "role": "Lead"},
-        {"name": "Pixel", "role": "UX"}
+        {"name": "星图总管", "role": "总管"},
+        {"name": "像素设计", "role": "设计"}
       ]
     },
     {
-      "name": "Productivity",
-      "short": "Tools",
+      "name": "效率管家",
+      "short": "效率",
       "match_prefixes": [],
-      "members": ["Relay", "Scribe", "Tidy", "Sync", "Vault", "Echo"],
+      "members": ["统筹助手", "文件整理", "文档大师", "日程同步", "安全巡检", "纪要官"],
       "leaders": [
-        {"name": "Relay", "role": "Lead"},
-        {"name": "Tidy", "role": "Ops"}
+        {"name": "统筹助手", "role": "统筹"},
+        {"name": "文件整理", "role": "管家"}
       ]
     },
     {
-      "name": "Research Lab",
-      "short": "Research",
+      "name": "科研实验室",
+      "short": "科研",
       "match_prefixes": [],
-      "members": ["Kepler", "Mentor", "Draft", "Review"],
+      "members": ["实验总管", "学术导师", "论文撰稿", "审稿核验"],
       "leaders": [
-        {"name": "Kepler", "role": "PI"},
-        {"name": "Mentor", "role": "Co-PI"}
+        {"name": "实验总管", "role": "总管"},
+        {"name": "学术导师", "role": "导师"}
       ]
     },
     {
-      "name": "Ventures",
-      "short": "Ventures",
+      "name": "创新副业",
+      "short": "副业",
       "match_prefixes": [],
-      "members": ["Forge", "Studio", "Growth"],
+      "members": ["三维建模", "视觉导演", "增长运营"],
       "leaders": [
-        {"name": "Forge", "role": "Lead"}
+        {"name": "三维建模", "role": "领队"}
       ]
     }
   ],
   "desktop_icon_bays": [
     {
       "row": 0,
-      "title": "AI & Dev",
-      "sub": "WORKSPACE",
+      "title": "AI 与开发",
+      "sub": "AI & DEV",
       "accent": "blue",
       "start_col": 2,
       "items": ["Orca", "Codex", "Claude", "Cursor", "VS Code", "Terminal"],
       "split": {
-        "title": "System",
+        "title": "系统",
         "sub": "SYS",
         "start_col": 10,
-        "items": ["This PC", "Recycle Bin"]
+        "items": ["此电脑", "回收站", "This PC", "Recycle Bin"]
       }
     },
     {
       "row": 1,
-      "title": "Chat",
-      "sub": "COMMS",
+      "title": "即时通讯",
+      "sub": "CHAT",
       "accent": "gold",
       "start_col": 2,
-      "items": ["Slack", "Discord", "Notion"],
+      "items": ["微信", "飞书", "QQ", "Slack", "Discord"],
       "split": {
-        "title": "Web",
-        "sub": "BROWSER",
+        "title": "网络",
+        "sub": "WEB",
         "start_col": 7,
         "items": ["Chrome", "Edge", "Arc"]
       }
     },
     {
       "row": 2,
-      "title": "Utilities",
+      "title": "工具效率",
       "sub": "TOOLS",
       "accent": "cool",
       "start_col": 2,
-      "items": ["Everything", "Figma", "Obsidian"]
+      "items": ["Everything", "Notion", "Obsidian", "Figma"]
     }
   ]
 }

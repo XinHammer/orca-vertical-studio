@@ -1,107 +1,69 @@
 # Orca Vertical Studio
 
-**A lightweight, zero-scroll Windows 10/11 Desktop Command Studio for Portrait & Landscape monitors — combining per-monitor wallpapers, automatic desktop icon alignment, semantic hardware ring gauges, and an animated multi-agent AI Employee Studio floor.**
+**A desktop-pinned, zero-scroll Windows 10/11 Command Studio for Portrait & Landscape monitors — featuring 1-click AI installation, bilingual UI (中文 / English), semantic hardware ring gauges, per-monitor black-gold wallpapers, icon auto-alignment, and an animated multi-agent AI Employee Studio floor.**
 
-[简体中文](./README_CN.md) · [English](./README.md)
+[简体中文](./README_CN.md) · [English](./README.md) · [AI 1-Click Setup Playbook](./AI_SETUP.md)
+
+---
+
+## 1-Click Install via Your AI Agent
+
+Paste this single prompt into **Orca / Claude Code / Codex / Cursor / Antigravity** — your AI will automatically detect your monitors (portrait or landscape), set up an isolated `.venv`, configure `config.json`, and launch it **pinned directly to your Windows desktop**:
+
+```text
+Clone and install https://github.com/spiderXW/orca-vertical-studio following AI_SETUP.md: run install.ps1 to auto-detect my monitor orientation (portrait or landscape), install dependencies, generate config.json, and launch it pinned to my desktop. Connect to my local Orca agents if installed, otherwise launch Demo Mode.
+```
 
 ---
 
 ## Previews
 
-### Portrait Mode (Vertical Monitor · e.g. 1080×1920)
+### Portrait Mode (Vertical Monitor · Desktop-Pinned Below Icons)
 <p align="center">
-  <img src="./assets/preview_portrait.png" alt="Orca Vertical Studio Portrait Preview" width="520" />
+  <img src="./assets/preview_portrait.png" alt="Portrait Preview (EN)" width="460" />
+  <img src="./assets/preview_portrait_zh.png" alt="Portrait Preview (ZH)" width="460" />
 </p>
 
-### Landscape Mode (Widescreen Monitor · e.g. 1920×1080 / 2560×1440)
+### Landscape Mode (Widescreen Monitor · Right-Docked 2-Column)
 <p align="center">
-  <img src="./assets/preview_landscape.png" alt="Orca Vertical Studio Landscape Preview" width="840" />
+  <img src="./assets/preview_landscape.png" alt="Landscape Preview (EN)" width="840" />
 </p>
 
 ---
 
-## Features
+## Highlights
 
-- **Portrait & Landscape Adaptive Layout + Flexible Placement**
-  - Automatically adapts to vertical monitors (`bottom` / `full`) and horizontal monitors (`right` / `left` / `bottom` / `full`), keeping your desktop icons accessible on the free edge.
-  - Zero scrollbars: all active agents, live collaborations, and all 4 department org-trees remain visible at a single glance.
-- **Win32 Desktop Pinning & Mixed-DPI 1:1 Sharpness**
-  - Pins cleanly to the Windows Desktop host (`GWLP_HWNDPARENT` + self-healing guard) so it **never disappears behind the wallpaper** on `Win + D` or desktop clicks, while normal application windows still cover it naturally.
-  - Locks 1:1 physical pixel rendering so mixed-DPI multi-monitor setups (e.g., 125% primary + 100% side monitor) render with zero right-edge clipping.
-- **Semantic Hardware Ring Gauges**
-  - Smooth anti-aliased circular gauges for **RAM Free**, **CPU Load**, **NVIDIA GPU VRAM & Temp** (graceful fallback without NVIDIA GPU), and **Disk Free**, automatically color-coded **Green (healthy) / Amber (caution) / Red (low)**.
-- **Animated AI Employee Studio Floor**
-  - **Working**: Icy-blue orbiting ring, subtle floating avatar, breathing indicator, and flowing bottom shimmer bar.
-  - **Needs You (Escalating SLA)**: Warm amber within the first 3 minutes, automatically escalates to **Red Urgent Alert** once overdue (`overdue_alert_minutes`).
-  - **Live Collaboration Ribbon**: Detects peer-to-peer agent handoffs and visualizes active flows (`Agent A ──▶ Agent B`).
-  - **Department Org-Tree Studios**: 2×2 department rooms with top-tier **Leader/Coordinator** badges, org-tree brackets, and 2-row team desks.
-  - **1-Click Direct Jump to Orca**: Clicking any agent card, desk, or collaboration chip focuses that exact agent's active chat inside Orca (`orca bot chats open --focus`).
-- **Per-Monitor Black-Gold Wallpaper & Desktop Icon Aligner**
-  - `generate_wallpaper.py` generates matching obsidian black-gold gradient wallpapers for both portrait and landscape resolutions.
-  - `apply_wallpaper.ps1` applies the wallpaper exclusively to your chosen monitor via Windows `IDesktopWallpaper` COM API.
-  - `realign_desktop.ps1` snaps desktop icons cleanly into your configured bays.
+- **Desktop-Pinned by Default (True Native Desktop Layer)**
+  - Binds cleanly to the Windows Desktop host (`GWLP_HWNDPARENT` + 1-second self-healing watchdog): stays glued right above your wallpaper even on `Win + D` or desktop clicks, stays out of the taskbar & `Alt+Tab`, and yields gracefully whenever you open normal app windows.
+  - Locks 1:1 physical pixel rendering so mixed-DPI multi-monitor setups (e.g., 125% primary + 100% side monitor) render razor-sharp with zero edge clipping.
+- **Adaptive Portrait & Landscape + Flexible Placement**
+  - **Portrait**: 50/50 vertical stack (`bottom` below desktop icon rows, or `full`).
+  - **Landscape**: 2-column widescreen layout (`right`, `left`, `bottom`, or `full`) on any monitor (`--monitor 0/1/2`).
+  - **Zero scrollbars**: active progress, live peer collaborations, and all 4 department org-trees visible at a glance.
+- **Zero-Bridge Native Orca Discovery + Built-in ZH/EN Demo Mode**
+  - Automatically discovers local `orca` CLI (`orca worktree ps --json` + `~/.orca/bots/*/bot.json`) with **1-click direct chat focus** (`orca bot chats open --focus`) — no extra server needed.
+  - Automatically falls back to rich **Chinese (`--lang zh`)** or **English (`--lang en`)** Demo Mode if Orca is not installed.
+- **Semantic Hardware Rings & Multi-Agent Org-Tree**
+  - **Green / Amber / Red** circular gauges for RAM Free, CPU Load, NVIDIA GPU VRAM/Temp (graceful fallback without NVIDIA GPU), and Disk Free.
+  - **Working (Icy Blue)** animated orbiting ring + floating avatar + shimmer bar; **Needs You** escalates from Amber to **Red Alert** after 3 minutes; **Live Collab** flowing arrows; **2×2 Department Studios** with Leader badges & org-tree brackets.
 
 ---
 
-## Quick Start (Zero-Dependency Demo Mode)
-
-Works immediately on any Windows 10/11 PC — no Orca installation required to preview!
-
-```bash
-git clone https://github.com/spiderXW/orca-vertical-studio.git
-cd orca-vertical-studio
-pip install -r requirements.txt
-
-# Launch Demo Mode (auto-detects portrait or landscape monitor)
-python orca_vertical_studio.pyw --demo
-```
-
-Or double-click `start_demo.bat`.
-
-### Orientation & Placement CLI Options
-
-```bash
-# Vertical monitor, docked below top desktop icon rows
-python orca_vertical_studio.pyw --demo --orientation portrait --position bottom
-
-# Widescreen monitor, docked on the right (leaves left edge for icons)
-python orca_vertical_studio.pyw --demo --orientation landscape --position right
-
-# Widescreen monitor, docked on the left / bottom / full screen
-python orca_vertical_studio.pyw --demo --orientation landscape --position left
-python orca_vertical_studio.pyw --demo --orientation landscape --position bottom
-python orca_vertical_studio.pyw --demo --orientation landscape --position full
-
-# Target a specific monitor index (0, 1, 2...)
-python orca_vertical_studio.pyw --demo --monitor 0
-```
-
----
-
-## Connect to Live Orca Multi-Agent Runtime
-
-1. Copy `config.example.json` to `config.json` (`config.json` is gitignored so your personal setup stays private).
-2. Set `"mode": "orca"` and configure:
-   - `orca.status_api`: Local status endpoint returning `{ "employees": [...] }` (compatible with Orca monitor bridges).
-   - `orca.orca_cli`: Path to `orca` CLI (defaults to `"orca"` in `PATH`) for 1-click chat focus.
-   - `orca.avatars_dir`: Optional folder containing `<BotName>.png/.jpg` custom portraits.
-   - `departments`: Your custom team names, member mappings, and leaders.
-3. Run `start_studio.bat` (or add a shortcut to `shell:startup` for auto-launch at Windows login).
-
----
-
-## Optional: Per-Monitor Wallpaper & Icon Alignment
+## Manual 1-Click Install (PowerShell)
 
 ```powershell
-# 1. Generate a portrait (1080x1920) or landscape (2560x1440) wallpaper
-python generate_wallpaper.py --orientation portrait --width 1080 --height 1920
-# python generate_wallpaper.py --orientation landscape --width 2560 --height 1440
+git clone https://github.com/spiderXW/orca-vertical-studio.git
+cd orca-vertical-studio
 
-# 2. Apply exclusively to your portrait or landscape monitor
-powershell -ExecutionPolicy Bypass -File .\apply_wallpaper.ps1 -WallpaperPath .\generated_wallpaper_portrait.png -MonitorMode portrait
+# Auto-detects monitor orientation & Orca CLI, creates .venv, launches Desktop-Pinned
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Lang en
 
-# 3. Align desktop icons into your configured bays
-powershell -ExecutionPolicy Bypass -File .\realign_desktop.ps1 -MonitorMode portrait -Edge top
+# Optional flags:
+# Landscape right-docked + Windows Startup auto-launch:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Orientation landscape -Position right -Lang en -Startup
+
+# Portrait + matching per-monitor black-gold wallpaper + Startup:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Orientation portrait -Position bottom -Lang en -ApplyWallpaper -Startup
 ```
 
 ---

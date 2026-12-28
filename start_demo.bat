@@ -1,4 +1,7 @@
 @echo off
 cd /d "%~dp0"
-echo Starting Orca Vertical Studio in Demo Mode (auto-detects Portrait or Landscape)...
-start "" pythonw orca_vertical_studio.pyw --demo
+if exist ".venv\Scripts\pythonw.exe" (
+    start "" ".venv\Scripts\pythonw.exe" orca_vertical_studio.pyw --demo --lang zh
+) else (
+    start "" pythonw orca_vertical_studio.pyw --demo --lang zh
+)

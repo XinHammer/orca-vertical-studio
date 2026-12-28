@@ -1,108 +1,88 @@
-# Orca Vertical Studio（竖屏 / 横屏 AI 员工桌面中控台）
+# Orca Vertical Studio（横 / 竖屏桌面固定 AI 员工中控台）
 
-**轻量、纯本地、零滚动条的 Windows 10/11 桌面中控与 AI 员工实时工位套件**——原生支持**竖屏与横屏自适应布局**及多种停靠位置（底部 / 右侧 / 左侧 / 全屏），集单屏独立黑金渐变壁纸、桌面图标自动分区归位、绿/黄/红语义硬件圆环、以及动态多智能体工位厅于一体。
+**固定在 Windows 10/11 桌面上的轻量级纯本地 AI 员工工位与硬件中控套件**——原生支持**竖屏与横屏自适应布局**及自由停靠位置（底部 / 右侧 / 左侧 / 全屏）、中英双语界面、单屏独立黑金渐变壁纸、桌面图标自动归位、绿/黄/红语义硬件圆环，以及实时动态多智能体工位厅。
 
-[English](./README.md) · [简体中文](./README_CN.md)
+[English](./README.md) · [简体中文](./README_CN.md) · [AI 一键安装指南](./AI_SETUP.md)
 
 ---
 
-## 效果预览（纯虚构演示数据）
+## 让你的 AI 助手「一句话一键安装」
 
-### 竖屏模式（例如 1080×1920 副屏）
+直接把下面这段话发给你的 **Orca / Claude Code / Codex / Cursor / Antigravity**，AI 会自动识别你的显示器（横屏或竖屏）、装好独立环境、生成配置并**固定到你的桌面**：
+
+```text
+帮我克隆并安装 https://github.com/spiderXW/orca-vertical-studio ：按仓库里的 AI_SETUP.md 运行 install.ps1，自动检测我的显示器（横屏或竖屏）、安装依赖、生成配置，并以「桌面固定模式」启动中文界面。如果我电脑装了 Orca 就自动接真实员工状态，没装就先开中文演示模式。
+```
+
+---
+
+## 效果预览（全中文 · 零隐私虚构演示数据）
+
+### 竖屏模式（固定在桌面图标区下方 · 50/50 黄金视线排布）
 <p align="center">
-  <img src="./assets/preview_portrait.png" alt="竖屏模式预览" width="520" />
+  <img src="./assets/preview_portrait_zh.png" alt="竖屏中文预览" width="520" />
 </p>
 
-### 横屏模式（例如 1920×1080 / 2560×1440 主屏或副屏）
+### 横屏模式（固定在桌面右侧 · 宽屏左右双栏排布）
 <p align="center">
-  <img src="./assets/preview_landscape.png" alt="横屏模式预览" width="840" />
+  <img src="./assets/preview_landscape_zh.png" alt="横屏中文预览" width="840" />
 </p>
 
 ---
 
 ## 核心特性
 
+- **原生固定在桌面（Desktop-Pinned，像壁纸组件一样稳）**
+  - 默认通过 Win32 `GWLP_HWNDPARENT` 绑定到 Windows 桌面层并带 1 秒自愈守护：**不占任务栏、不进 `Alt+Tab`、按 `Win+D` 或点桌面空白绝不消失**，而打开任何正常软件窗口时都会自然覆盖在上方，零打扰；
+  - 锁定 1:1 物理像素渲染，彻底解决多屏混合 DPI（如主屏 125% + 副屏 100%）导致的裁切或模糊。
 - **横屏 & 竖屏自适应 + 自由选位停靠**
-  - 竖屏模式采用上下 50/50 黄金视线排布（支持 `bottom` 预留顶部图标区或 `full` 全屏）；
-  - 横屏模式自动切换为左右双栏宽屏排布（支持 `right` 靠右预留左侧图标栏、`left` 靠左、`bottom` 底部、`full` 全屏）；
-  - **全屏零滚动条**：核心进展、协作连线与四部门组织树一眼看全。
-- **Win32 桌面层级硬钉 + 混合 DPI 1:1 锐利渲染**
-  - 绑定 Windows 桌面宿主层级（`GWLP_HWNDPARENT` + 自动守护），按 `Win + D` 显示桌面或点击桌面空白处**绝不消失在壁纸后面**，拖入普通应用窗口时正常覆盖不抢焦点；
-  - 彻底解决多屏不同缩放比例（如主屏 125% + 副屏 100%）导致的右侧裁切与模糊问题。
-- **绿 / 黄 / 红语义硬件圆环**
-  - 平滑抗锯齿圆形仪表盘实时展示 **内存剩余、CPU 负载、NVIDIA 显存与温度（无 N 卡自动优雅降级）、磁盘剩余空间**，按健康度自动区分绿 / 黄 / 红。
-- **动态 AI 员工实时工位厅**
-  - **工作中（冰晶蓝）**：微浮头像 + 旋转轨道光弧 + 呼吸状态点 + 底边流光进度条；
-  - **待拍板分级催办**：3 分钟内暖琥珀提醒，**超过设定阈值（默认 3 分钟）自动转红告警**；
-  - **实时协作关系条**：自动提取 Agent 间协作流并绘制流动箭头（`A ──▶ B`）；
-  - **四部门组织树工位**：每部门顶排突出「领队 / 总管」徽章 + 组织连线 + 下方整齐两行队员大工位；
-  - **一键直达 Orca 当前对话**：点击任意进展大卡、工位头像或协作条，自动切入 Orca 中该员工的当前对话页。
-- **独立单屏黑金渐变壁纸 & 图标自动归位**
-  - `generate_wallpaper.py` 支持生成竖屏与横屏两套曜石黑金渐变壁纸；
-  - `apply_wallpaper.ps1` 通过 Windows `IDesktopWallpaper` COM 接口仅替换指定显示器壁纸，不影响其他屏幕；
-  - `realign_desktop.ps1` 按 `config.json` 配置自动把桌面图标排入顶部或左侧分区。
+  - **竖屏**：支持 `--position bottom`（预留顶部图标区）或 `full`（全屏）；
+  - **横屏**：自动切换左右双栏宽屏布局，支持 `--position right | left | bottom | full`，以及 `--monitor 0/1/2` 指定任意显示器；
+  - **全屏零滚动条**：进展大卡、实时协作连线与四部门领队组织树一眼尽收眼底。
+- **开箱即用 · 内置 Orca 直连 + 中文/英文零依赖演示模式**
+  - **零中转接入 Orca**：检测到本机安装 `orca` CLI 时自动直接采集全员实时状态（`orca worktree ps`），无需额外起任何中间服务，点击任意卡片或头像直接跳进 Orca 对应当前对话；
+  - **没装 Orca 也能立刻体验**：自动切入全中文（或 `--lang en` 英文）演示模式，零依赖秒开。
+- **绿 / 黄 / 红全语义色 + 员工协作关系可视化**
+  - **硬件余量圆环**：内存剩余、CPU 负载、NVIDIA 显存温度（无 N 卡自动优雅降级）、磁盘余量按健康度自动区分绿 / 黄 / 红；
+  - **AI 员工状态**：工作中 = 冰晶蓝（微浮头像 + 旋转光弧 + 底边流光进度条）；等你拍板 ≤3 分钟 = 琥珀黄、**超 3 分钟自动变红催拍板**；刚完工 = 翡翠绿；休息中 = 安静降对比；
+  - **组织树 & 实时协作**：顶部自动提取协作箭头条（`像素设计 ──▶ 文档大师`），下方 2×2 四部门均带「总管 / 领队」层级 + 组织连线 + 两行大工位。
 
 ---
 
-## 快速体验（零依赖演示模式）
+## 手动一键安装（PowerShell）
 
-无需安装 Orca，克隆即可运行完整交互效果：
-
-```bash
+```powershell
 git clone https://github.com/spiderXW/orca-vertical-studio.git
 cd orca-vertical-studio
-pip install -r requirements.txt
 
-# 启动演示模式（自动识别竖屏或横屏）
-python orca_vertical_studio.pyw --demo
+# 自动识别横/竖屏，装好 .venv 依赖并以「桌面固定模式」启动中文界面
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+
+# 可选参数示例：
+# 横屏靠右固定 + 写入开机自启：
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Orientation landscape -Position right -Lang zh -Startup
+
+# 竖屏固定 + 自动生成并应用单屏黑金渐变壁纸 + 开机自启：
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Orientation portrait -Position bottom -Lang zh -ApplyWallpaper -Startup
 ```
 
-也可以直接双击 `start_demo.bat`。
-
-### 横竖屏与停靠位置命令行参数
+### 常用命令行参数
 
 ```bash
-# 竖屏：停靠在顶部图标区下方
-python orca_vertical_studio.pyw --demo --orientation portrait --position bottom
+# 中文桌面固定演示（默认）
+python orca_vertical_studio.pyw --demo --lang zh
 
-# 横屏：停靠在右侧（左侧留给桌面图标）
+# 英文演示
+python orca_vertical_studio.pyw --demo --lang en
+
+# 横屏靠右 / 靠左 / 底部 / 全屏
 python orca_vertical_studio.pyw --demo --orientation landscape --position right
-
-# 横屏：停靠左侧 / 底部 / 全屏
 python orca_vertical_studio.pyw --demo --orientation landscape --position left
 python orca_vertical_studio.pyw --demo --orientation landscape --position bottom
 python orca_vertical_studio.pyw --demo --orientation landscape --position full
 
-# 指定放到第几块显示器（0, 1, 2...）
-python orca_vertical_studio.pyw --demo --monitor 0
-```
-
----
-
-## 接入真实 Orca 多智能体环境
-
-1. 复制 `config.example.json` 为 `config.json`（已加入 `.gitignore`，个人配置不会误传 Git）；
-2. 将 `"mode"` 改为 `"orca"`，并按需填写：
-   - `orca.status_api`：本地状态 JSON 接口地址；
-   - `orca.orca_cli`：`orca` 命令路径（用于点击工位直达对应对话）；
-   - `orca.avatars_dir`：可选，存放 `<员工名>.png/.jpg` 自定义头像目录；
-   - `departments`：你的自定义部门名称、领队与成员映射；
-3. 双击 `start_studio.bat` 启动（可将快捷方式放入 `shell:startup` 实现开机自启）。
-
----
-
-## 可选：生成单屏壁纸与一键归位桌面图标
-
-```powershell
-# 1. 生成竖屏（1080x1920）或横屏（2560x1440）黑金渐变壁纸
-python generate_wallpaper.py --orientation portrait --width 1080 --height 1920
-# python generate_wallpaper.py --orientation landscape --width 2560 --height 1440
-
-# 2. 仅应用到指定竖屏或横屏显示器
-powershell -ExecutionPolicy Bypass -File .\apply_wallpaper.ps1 -WallpaperPath .\generated_wallpaper_portrait.png -MonitorMode portrait
-
-# 3. 将桌面图标自动归位到顶部或左侧分区
-powershell -ExecutionPolicy Bypass -File .\realign_desktop.ps1 -MonitorMode portrait -Edge top
+# 临时前台浮窗预览模式（按 Esc 关闭，不钉在桌面底层）
+python orca_vertical_studio.pyw --demo --orientation landscape --floating
 ```
 
 ---
