@@ -1,0 +1,12 @@
+# Local user config & runtime files (never commit personal data!)
+config.json
+*.pid
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+generated_wallpaper*.png
+avatars/

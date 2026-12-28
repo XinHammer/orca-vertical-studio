@@ -1,0 +1,109 @@
+{
+  "mode": "demo",
+  "display": {
+    "monitor": "auto",
+    "orientation": "auto",
+    "dock_position": "auto",
+    "margin_x": 22,
+    "margin_y": 14,
+    "top_icon_rows": 3,
+    "landscape_width_ratio": 0.78,
+    "landscape_height_ratio": 0.86
+  },
+  "hardware": {
+    "primary_disk": "C:",
+    "secondary_disk": "D:",
+    "show_gpu": true
+  },
+  "weather": {
+    "enabled": true,
+    "city": "San Francisco",
+    "latitude": 37.7749,
+    "longitude": -122.4194
+  },
+  "orca": {
+    "status_api": "http://127.0.0.1:8790/api/status",
+    "orca_cli": "orca",
+    "avatars_dir": "",
+    "overdue_alert_minutes": 3
+  },
+  "departments": [
+    {
+      "name": "Core Studio",
+      "short": "Core",
+      "match_prefixes": ["Core", "App"],
+      "members": ["Atlas", "Pixel", "Cipher", "Vector", "Pulse", "Prism", "Orbit", "Lumen"],
+      "leaders": [
+        {"name": "Atlas", "role": "Lead"},
+        {"name": "Pixel", "role": "UX"}
+      ]
+    },
+    {
+      "name": "Productivity",
+      "short": "Tools",
+      "match_prefixes": [],
+      "members": ["Relay", "Scribe", "Tidy", "Sync", "Vault", "Echo"],
+      "leaders": [
+        {"name": "Relay", "role": "Lead"},
+        {"name": "Tidy", "role": "Ops"}
+      ]
+    },
+    {
+      "name": "Research Lab",
+      "short": "Research",
+      "match_prefixes": [],
+      "members": ["Kepler", "Mentor", "Draft", "Review"],
+      "leaders": [
+        {"name": "Kepler", "role": "PI"},
+        {"name": "Mentor", "role": "Co-PI"}
+      ]
+    },
+    {
+      "name": "Ventures",
+      "short": "Ventures",
+      "match_prefixes": [],
+      "members": ["Forge", "Studio", "Growth"],
+      "leaders": [
+        {"name": "Forge", "role": "Lead"}
+      ]
+    }
+  ],
+  "desktop_icon_bays": [
+    {
+      "row": 0,
+      "title": "AI & Dev",
+      "sub": "WORKSPACE",
+      "accent": "blue",
+      "start_col": 2,
+      "items": ["Orca", "Codex", "Claude", "Cursor", "VS Code", "Terminal"],
+      "split": {
+        "title": "System",
+        "sub": "SYS",
+        "start_col": 10,
+        "items": ["This PC", "Recycle Bin"]
+      }
+    },
+    {
+      "row": 1,
+      "title": "Chat",
+      "sub": "COMMS",
+      "accent": "gold",
+      "start_col": 2,
+      "items": ["Slack", "Discord", "Notion"],
+      "split": {
+        "title": "Web",
+        "sub": "BROWSER",
+        "start_col": 7,
+        "items": ["Chrome", "Edge", "Arc"]
+      }
+    },
+    {
+      "row": 2,
+      "title": "Utilities",
+      "sub": "TOOLS",
+      "accent": "cool",
+      "start_col": 2,
+      "items": ["Everything", "Figma", "Obsidian"]
+    }
+  ]
+}
