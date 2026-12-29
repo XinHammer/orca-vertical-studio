@@ -6,9 +6,9 @@
 
 Win32 Desktop-Pinned (survives `Win + D`) · Portrait & Landscape Adaptive · Semantic Hardware Rings · Animated Multi-Agent Org-Tree · 1-Click AI Install
 
-[![GitHub Stars](https://img.shields.io/github/stars/spiderXW/orca-vertical-studio?style=for-the-badge&logo=github&color=3AA2FF&label=Star%20This%20Repo)](https://github.com/spiderXW/orca-vertical-studio/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/XinHammer/orca-vertical-studio?style=for-the-badge&logo=github&color=3AA2FF&label=Star%20This%20Repo)](https://github.com/XinHammer/orca-vertical-studio/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/spiderXW/orca-vertical-studio)
+[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/XinHammer/orca-vertical-studio)
 
 [简体中文](./README.md) · [English](./README_EN.md) · [AI 1-Click Setup Playbook](./AI_SETUP.md)
 
@@ -23,7 +23,7 @@ Win32 Desktop-Pinned (survives `Win + D`) · Portrait & Landscape Adaptive · Se
 Paste this single prompt into **Orca / Claude Code / Codex / Cursor / Antigravity**:
 
 ```text
-Clone and install https://github.com/spiderXW/orca-vertical-studio following AI_SETUP.md: run install.ps1 to auto-detect my monitor orientation (portrait or landscape), install dependencies, generate config.json, and launch it pinned to my desktop. Connect to my local Orca agents if installed, otherwise launch Demo Mode in English (-Lang en).
+Clone and install https://github.com/XinHammer/orca-vertical-studio following AI_SETUP.md: run install.ps1 to auto-detect my monitor orientation (portrait or landscape), install dependencies, generate config.json, and launch it pinned to my desktop. Connect to my local Orca agents if installed, otherwise launch Demo Mode in English (-Lang en).
 ```
 
 ---
@@ -45,7 +45,7 @@ Clone and install https://github.com/spiderXW/orca-vertical-studio following AI_
 ## Manual 1-Click Install (PowerShell)
 
 ```powershell
-git clone https://github.com/spiderXW/orca-vertical-studio.git
+git clone https://github.com/XinHammer/orca-vertical-studio.git
 cd orca-vertical-studio
 
 # Auto-detects monitor orientation & Orca CLI, creates .venv, launches Desktop-Pinned
@@ -59,8 +59,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Orientation l
 
 ## Star & Support ⭐
 
-If this project upgrades your Windows setup, please drop a **⭐ Star** on GitHub and feel free to open an [Issue](https://github.com/spiderXW/orca-vertical-studio/issues) with ideas or screenshots!
+If this project upgrades your Windows setup, please drop a **⭐ Star** on GitHub and feel free to open an [Issue](https://github.com/XinHammer/orca-vertical-studio/issues) with ideas or screenshots!
 
 ## License
 
-[MIT](./LICENSE) © 2026 spiderXW
+[MIT](./LICENSE) © 2026 XinHammer

@@ -6,9 +6,9 @@
 
 原生桌面硬钉（按 `Win + D` 不消失）· 横竖屏自适应 · 绿/黄/红硬件余量环 · AI 员工实时协作组织树 · AI 一句话一键安装
 
-[![GitHub Stars](https://img.shields.io/github/stars/spiderXW/orca-vertical-studio?style=for-the-badge&logo=github&color=3AA2FF&label=Star%20%E6%94%AF%E6%8C%81)](https://github.com/spiderXW/orca-vertical-studio/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/XinHammer/orca-vertical-studio?style=for-the-badge&logo=github&color=3AA2FF&label=Star%20%E6%94%AF%E6%8C%81)](https://github.com/XinHammer/orca-vertical-studio/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](./LICENSE)
-[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/spiderXW/orca-vertical-studio)
+[![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/XinHammer/orca-vertical-studio)
 
 [简体中文](./README.md) · [English](./README_EN.md) · [AI 一键安装说明](./AI_SETUP.md)
 
@@ -23,7 +23,7 @@
 直接把下面这段话发给你的 **Orca / Claude Code / Codex / Cursor / Antigravity**，AI 会自动识别你的显示器（横屏或竖屏）、装好独立环境、生成配置并**固定到你的桌面**：
 
 ```text
-帮我克隆并安装 https://github.com/spiderXW/orca-vertical-studio ：按仓库里的 AI_SETUP.md 运行 install.ps1，自动检测我的显示器（横屏或竖屏）、安装依赖、生成配置，并以「桌面固定模式」启动中文界面。如果我电脑装了 Orca 就自动接真实员工状态，没装就先开中文演示模式。
+帮我克隆并安装 https://github.com/XinHammer/orca-vertical-studio ：按仓库里的 AI_SETUP.md 运行 install.ps1，自动检测我的显示器（横屏或竖屏）、安装依赖、生成配置，并以「桌面固定模式」启动中文界面。如果我电脑装了 Orca 就自动接真实员工状态，没装就先开中文演示模式。
 ```
 
 ---
@@ -64,7 +64,7 @@
 ## 手动一键安装（PowerShell）
 
 ```powershell
-git clone https://github.com/spiderXW/orca-vertical-studio.git
+git clone https://github.com/XinHammer/orca-vertical-studio.git
 cd orca-vertical-studio
 
 # 自动识别横/竖屏，装好 .venv 依赖并以「桌面固定模式」启动中文界面
@@ -103,10 +103,10 @@ python orca_vertical_studio.pyw --demo --orientation landscape --floating
 如果你喜欢这个项目，或者想第一时间收到后续更新（单文件 `.exe` 打包、更多桌面主题与插件等）：
 
 - 点一下页面右上角的 **⭐ Star** 收藏支持！
-- 欢迎提 [Issue](https://github.com/spiderXW/orca-vertical-studio/issues) 分享你的横/竖屏桌面搭配或想要的新功能！
+- 欢迎提 [Issue](https://github.com/XinHammer/orca-vertical-studio/issues) 分享你的横/竖屏桌面搭配或想要的新功能！
 
 ---
 
 ## 开源协议
 
-[MIT License](./LICENSE) © 2026 spiderXW
+[MIT License](./LICENSE) © 2026 XinHammer

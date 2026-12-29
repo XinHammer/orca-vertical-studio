@@ -8,7 +8,7 @@
 If not already cloned, clone to a clean directory:
 
 ```powershell
-git clone https://github.com/spiderXW/orca-vertical-studio.git
+git clone https://github.com/XinHammer/orca-vertical-studio.git
 cd orca-vertical-studio
 ```
 
