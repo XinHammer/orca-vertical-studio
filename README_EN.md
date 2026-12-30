@@ -80,6 +80,9 @@ python orca_vertical_studio.pyw --orientation portrait --position bottom --lang 
 
 If this project upgrades your Windows setup, please drop a **⭐ Star** on GitHub, visit [xinhammer.cn](https://xinhammer.cn), and open an [Issue](https://github.com/XinHammer/orca-vertical-studio/issues) with ideas or screenshots!
 
-## License
+## License & Privacy
 
 [MIT License](./LICENSE) · Copyright (c) 2026 XinHammer
+
+- **Dependencies**: `PySide6` (LGPL-3.0) is dynamically installed by the user at runtime via `pip`; this repository contains only MIT-licensed source code and bundles no third-party binaries.
+- **Network**: Zero outbound network requests except the optional weather widget querying [Open-Meteo](https://open-meteo.com/) for your configured coordinates (set `weather.enabled` to `false` in `config.json` to run 100% offline).

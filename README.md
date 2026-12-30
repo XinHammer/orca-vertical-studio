@@ -117,6 +117,9 @@ python orca_vertical_studio.pyw --demo --orientation landscape --floating
 
 ---
 
-## 开源协议
+## 开源协议与隐私说明
 
 [MIT License](./LICENSE) · Copyright (c) 2026 XinHammer
+
+- **依赖说明**：`PySide6`（LGPL-3.0）由用户通过 `pip` 在运行时动态安装；本仓库仅包含 MIT 源码，不随仓打包任何第三方二进制。
+- **网络说明**：除可选天气功能向 [Open-Meteo](https://open-meteo.com/) 请求配置经纬度天气外无任何外联（在 `config.json` 中将 `weather.enabled` 设为 `false` 即可 100% 离线运行）。

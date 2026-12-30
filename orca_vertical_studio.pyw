@@ -553,7 +553,7 @@ def load_realtime_orca_flows(lang='zh'):
     sess_to_bot = {}
     if sess_db.exists():
         try:
-            con_s = sqlite3.connect(f'file:{sess_db}?mode=ro', uri=True, timeout=0.6)
+            con_s = sqlite3.connect(f'{sess_db.as_uri()}?mode=ro', uri=True, timeout=0.6)
             for sid, ldir in con_s.execute('SELECT session_id, launch_directory FROM agent_session_records'):
                 if sid and ldir:
                     bn = bot_dir_to_name.get(str(ldir).replace('\\', '/').lower())
@@ -567,7 +567,7 @@ def load_realtime_orca_flows(lang='zh'):
     edges = []
     seen = set()
     try:
-        con = sqlite3.connect(f'file:{orch_db}?mode=ro', uri=True, timeout=0.6)
+        con = sqlite3.connect(f'{orch_db.as_uri()}?mode=ro', uri=True, timeout=0.6)
         # 1) Live running worker dispatches
         try:
             rows = con.execute("""
@@ -2788,12 +2788,12 @@ class OrcaVerticalStudio(QWidget):
         if self.orientation == 'landscape':
             # Landscape Main Split: Left (36%) 6 Live Progress Cards (2x3) | Right (64%) Strict 2x3 Equal Grid (5 Groups + 6th Action Inbox)
             split = QHBoxLayout(); split.setSpacing(12)
-            avail_h = max(460, self.win_h - 332)
+            avail_h = max(460, self.win_h - 348)
 
             left_col = QVBoxLayout(); left_col.setSpacing(7)
             left_col.addLayout(self._make_section_label(self.st['sec_progress_land'], self.st['sec_progress_land_sub'].format(m=m_thr)))
             ag = QGridLayout(); ag.setSpacing(7); ag.setContentsMargins(0, 0, 0, 0)
-            card_h = max(118, (avail_h - 38) // 3)
+            card_h = max(118, (avail_h - 41) // 3)
             for idx, m in enumerate(cards6[:6]):
                 c = ActiveProgressCard(m, self._short_for_dept(self._dept_for_bot(m.get('bot', ''))), self.avatars_dir, self.st, self.overdue_threshold, card_h=card_h, phase_offset=idx * 0.75, on_click_bot=self._on_click_bot)
                 ag.addWidget(c, idx // 2, idx % 2)
@@ -2804,7 +2804,7 @@ class OrcaVerticalStudio(QWidget):
             right_col = QVBoxLayout(); right_col.setSpacing(7)
             right_col.addLayout(self._make_section_label(self.st['sec_grid_land'], self.st['sec_grid_land_sub']))
             g23 = QGridLayout(); g23.setSpacing(8); g23.setContentsMargins(0, 0, 0, 0)
-            room_h = max(206, (avail_h - 32) // 2)
+            room_h = max(206, (avail_h - 35) // 2)
             for idx in range(5):
                 if idx < len(self.depts):
                     dcfg = self.depts[idx]

@@ -6,6 +6,8 @@ config.json
 quick_memo.json
 quick_memo.json.tmp
 generated_wallpaper*.png
+*.raw.png
+*.db
 *.log
 .DS_Store
 Thumbs.db
