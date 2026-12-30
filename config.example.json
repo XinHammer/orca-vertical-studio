@@ -8,8 +8,8 @@
     "margin_x": 22,
     "margin_y": 14,
     "top_icon_rows": 3,
-    "landscape_width_ratio": 0.78,
-    "landscape_height_ratio": 0.86
+    "landscape_width_ratio": 0.82,
+    "landscape_height_ratio": 0.88
   },
   "hardware": {
     "primary_disk": "C:",
@@ -22,51 +22,54 @@
     "latitude": 31.2304,
     "longitude": 121.4737
   },
+  "quick_memo": {
+    "enabled": false,
+    "file": "quick_memo.json"
+  },
   "orca": {
     "status_api": "",
     "orca_cli": "orca",
     "avatars_dir": "",
+    "chief_agent": "总参谋·星核",
+    "chief_subtitle": "L0 全域总参谋",
+    "use_orca_sidebar_folders": true,
     "overdue_alert_minutes": 3
   },
   "departments": [
     {
-      "name": "产品工作室",
-      "short": "产品",
-      "match_prefixes": ["产品", "设计", "研发"],
-      "members": ["星图总管", "像素设计", "代码工匠", "界面评审", "运维守卫", "测试先锋", "发布官", "文档编排"],
-      "leaders": [
-        {"name": "星图总管", "role": "总管"},
-        {"name": "像素设计", "role": "设计"}
-      ]
+      "name": "核心工作室",
+      "short": "工作室",
+      "lead": "星图总管",
+      "match_prefixes": ["星图", "架构", "代码"],
+      "members": ["星图总管", "像素设计", "代码工匠", "架构评审", "运维守卫", "测试先锋"]
     },
     {
       "name": "效率管家",
       "short": "效率",
-      "match_prefixes": [],
-      "members": ["统筹助手", "文件整理", "文档大师", "日程同步", "安全巡检", "纪要官"],
-      "leaders": [
-        {"name": "统筹助手", "role": "统筹"},
-        {"name": "文件整理", "role": "管家"}
-      ]
+      "lead": "效率小助",
+      "match_prefixes": ["效率", "文件", "文档"],
+      "members": ["效率小助", "文件管家", "文档编排", "日程同步", "安全巡检", "纪要官"]
+    },
+    {
+      "name": "产品矩阵",
+      "short": "产品",
+      "lead": "产品规划",
+      "match_prefixes": ["产品"],
+      "members": ["产品规划", "晴雨气象", "日程清单", "剪贴工具", "资产账本", "专注时钟"]
     },
     {
       "name": "科研实验室",
       "short": "科研",
-      "match_prefixes": [],
-      "members": ["实验总管", "学术导师", "论文撰稿", "审稿核验"],
-      "leaders": [
-        {"name": "实验总管", "role": "总管"},
-        {"name": "学术导师", "role": "导师"}
-      ]
+      "lead": "课题总管",
+      "match_prefixes": ["课题", "实验", "论文"],
+      "members": ["课题总管", "学术导师", "论文撰稿", "审稿核验"]
     },
     {
-      "name": "创新副业",
-      "short": "副业",
-      "match_prefixes": [],
-      "members": ["三维建模", "视觉导演", "增长运营"],
-      "leaders": [
-        {"name": "三维建模", "role": "领队"}
-      ]
+      "name": "创意工坊",
+      "short": "创意",
+      "lead": "三维工坊",
+      "match_prefixes": ["三维", "视觉"],
+      "members": ["三维工坊", "视觉导演", "增长运营", "开源发布"]
     }
   ],
   "desktop_icon_bays": [
@@ -75,36 +78,24 @@
       "title": "AI 与开发",
       "sub": "AI & DEV",
       "accent": "blue",
-      "start_col": 2,
-      "items": ["Orca", "Codex", "Claude", "Cursor", "VS Code", "Terminal"],
-      "split": {
-        "title": "系统",
-        "sub": "SYS",
-        "start_col": 10,
-        "items": ["此电脑", "回收站", "This PC", "Recycle Bin"]
-      }
+      "start_col": 0,
+      "items": ["Orca", "Codex", "Claude", "Cursor", "VS Code", "Terminal"]
     },
     {
       "row": 1,
-      "title": "即时通讯",
-      "sub": "CHAT",
+      "title": "通讯与网络",
+      "sub": "CHAT & WEB",
       "accent": "gold",
-      "start_col": 2,
-      "items": ["微信", "飞书", "QQ", "Slack", "Discord"],
-      "split": {
-        "title": "网络",
-        "sub": "WEB",
-        "start_col": 7,
-        "items": ["Chrome", "Edge", "Arc"]
-      }
+      "start_col": 0,
+      "items": ["微信", "飞书", "QQ", "Slack", "Chrome", "Edge"]
     },
     {
       "row": 2,
-      "title": "工具效率",
-      "sub": "TOOLS",
+      "title": "系统与效率",
+      "sub": "TOOLS & SYS",
       "accent": "cool",
-      "start_col": 2,
-      "items": ["Everything", "Notion", "Obsidian", "Figma"]
+      "start_col": 0,
+      "items": ["此电脑", "回收站", "Everything", "Notion", "Obsidian", "Figma"]
     }
   ]
 }

@@ -1,12 +1,11 @@
-# Local user config & runtime files (never commit personal data!)
-config.json
-*.pid
-*.log
+.venv/
 __pycache__/
 *.pyc
-.venv/
-venv/
-dist/
-build/
+.studio.pid
+config.json
+quick_memo.json
+quick_memo.json.tmp
 generated_wallpaper*.png
-avatars/
+*.log
+.DS_Store
+Thumbs.db
